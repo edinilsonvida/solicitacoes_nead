@@ -42,6 +42,25 @@ textarea{min-height:110px;resize:vertical}
 .ch:hover{background:#f3f8f1}.ch input{accent-color:#0d4f4d;width:19px;height:19px;margin:3px 0 0;flex:none}
 .duas{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 :focus-visible{outline:3px solid #cd191e;outline-offset:2px}
+/* lista que abre nos campos de escolha: visual próprio onde o navegador permite; nos demais, a lista nativa */
+@supports (appearance:base-select){
+select,::picker(select){appearance:base-select}
+select{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left}
+select:hover{border-color:#2a7d38;background:#fff}
+select:has(option[value=""]:checked){color:#59625c}
+select::picker-icon{content:"";flex:none;width:9px;height:9px;margin:0 4px 5px 0;border:solid #0d4f4d;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s,margin .2s}
+select:open::picker-icon{rotate:225deg;margin:5px 4px 0 0}
+::picker(select){box-sizing:border-box;min-width:anchor-size(width);max-height:min(400px,60vh);margin:6px 0;padding:6px;border:1px solid #b9c4b8;border-radius:12px;background:#fff;box-shadow:0 12px 32px #0d4f4d33;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b9c4b8 transparent;opacity:0;translate:0 -6px;transition:opacity .16s,translate .16s,overlay .16s allow-discrete,display .16s allow-discrete}
+::picker(select):popover-open{opacity:1;translate:0 0}
+@starting-style{::picker(select):popover-open{opacity:0;translate:0 -6px}}
+option{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-radius:8px;background:#fff;color:#263029;font:16px/1.4 "Open Sans",Arial,sans-serif;white-space:normal;cursor:pointer}
+option:hover,option:focus-visible{background:#e2f0e3;color:#0d4f4d;outline:0}
+option:focus-visible{box-shadow:inset 0 0 0 2px #2a7d38}
+option:checked{background:#0d4f4d;color:#fff;font-weight:600}
+option::checkmark{content:"";order:1;flex:none;width:7px;height:13px;margin:0 6px 4px auto;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg}
+option[value=""]{color:#59625c}option[value=""]:checked{background:#fff;color:#59625c;font-weight:400}option[value=""]:checked::checkmark{display:none}
+@media(prefers-reduced-motion:reduce){::picker(select),select::picker-icon{transition:none}}
+}
 input:not([type=radio]):not([type=checkbox]):focus,select:focus,textarea:focus{border-color:#2a7d38;outline:3px solid #bfdfc4;outline-offset:0}
 .ch:has(:checked){background:#e6f1ea;border-color:#2a7d38}
 .erro input,.erro select,.erro textarea,.erro .ch{border-color:#b8161b!important}.msg{color:#b8161b;font-size:14px;font-weight:600;margin:5px 0 0}
@@ -149,7 +168,7 @@ const vis=(c,v)=>{if(!c[5])return true;const x=v[c[5][0]];return (Array.isArray(
 const campo=(c,i,v,g)=>{const [t,q,ob]=c,op=Array.isArray(c[3])?c[3]:null,aj=op?c[4]:(c[3]||c[4]),id=g+i,x=v[q]??'';
  const h=`${esc(q)}${ob?' <em aria-hidden="true">*</em>':' <span class="aj" style="display:inline;margin:0">(opcional)</span>'}`,aju=aj?`<span class="aj" id="${id}a">${esc(aj)}</span>`:'',at=`id="${id}" data-q="${esc(q)}" data-g="${g}"${ob?' aria-required="true"':''}${aj?` aria-describedby="${id}a"`:''}`;
  if(t=='r'||t=='c')return `<fieldset class="f" data-i="${i}" id="${id}"><legend>${h}</legend>${aju}${op.map((o,n)=>`<label class="ch"><input type="${t=='r'?'radio':'checkbox'}" id="${id}_${n}" name="${id}" value="${esc(o)}" data-q="${esc(q)}" data-g="${g}"${(t=='r'?x===o:x.includes(o))?' checked':''}><span>${esc(o)}</span></label>`).join('')}</fieldset>`;
- const inp=t=='a'?`<textarea ${at} maxlength="3500">${esc(x)}</textarea>`:t=='s'?`<select ${at}><option value="">Escolha</option>${op.map(o=>`<option${x===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input ${at} type="${{t:'text',e:'email',n:'number',u:'url',d:'date'}[t]}" value="${esc(x)}" maxlength="400"${t=='n'?' min="0" step="any" inputmode="decimal"':''}${t=='u'?' placeholder="https://"':''}>`;
+ const inp=t=='a'?`<textarea ${at} maxlength="3500">${esc(x)}</textarea>`:t=='s'?`<select ${at}><option value=""${ob?' hidden':''}>Escolha</option>${op.map(o=>`<option${x===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input ${at} type="${{t:'text',e:'email',n:'number',u:'url',d:'date'}[t]}" value="${esc(x)}" maxlength="400"${t=='n'?' min="0" step="any" inputmode="decimal"':''}${t=='u'?' placeholder="https://"':''}>`;
  return `<div class="f" data-i="${i}"><label for="${id}">${h}</label>${aju}${inp}</div>`};
 const campos=(l,v,g)=>`<div data-l="${g}">${l.map((c,i)=>campo(c,i,v,g)).join('')}</div>`;
 const LISTA={i:()=>[ID,S.id],r:()=>[ped().f,S.r],f:()=>[FIM,S.f]};
