@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Solicitações ao NEaD</title>
-<meta name="claude:search" content="Formulário em etapas para pedir serviços ao Núcleo de Educação a Distância (NEaD) do IFSC Câmpus Lages: parecer de PPC, material didático, backup e salas no Moodle, webconferência, capacitação, polos e editais. A pessoa se identifica, escolhe a área e o pedido, responde perguntas específicas e revisa antes de enviar. Etapas numeradas, folha branca e cabeçalho verde-petróleo ilustrado. Também: central de atendimento, abertura de chamado.">
+<meta name="claude:search" content="Formulário em etapas para pedir serviços ao Núcleo de Educação a Distância (NEaD) do IFSC – Câmpus Lages: parecer de PPC, material didático, backup e salas no Moodle, webconferência, capacitação, polos e editais. A pessoa se identifica, escolhe a área e o pedido, responde perguntas específicas e revisa antes de enviar. Etapas numeradas, folha branca e cabeçalho verde-petróleo ilustrado. Também: central de atendimento, abertura de chamado.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500&display=swap">
 <style>
@@ -194,7 +194,7 @@ function desenha(foco){
  if(S.p==2)h=`<h2 tabindex="-1">${esc(AREAS[S.a].n)}</h2><p class="sub">Escolha o que você precisa.</p>${cards(AREAS[S.a].p,S.k,'k')}${nav(1)}`;
  if(S.p==3)h=`<h2 tabindex="-1">${esc(P.n)}</h2><p class="sub">${esc(P.d)}</p>${P.av?`<p class="av">${P.av}</p>`:''}${campos(P.f,S.r,'r')}<h3 style="font-size:20px;margin:28px 0 14px">Prazo</h3>${campos(FIM,S.f,'f')}${nav(1,'Revisar pedido')}`;
  if(S.p==4){const dl=l=>`<dl>${l.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
-  h=`<h2 tabindex="-1">Confira antes de enviar</h2><p class="sub">Para corrigir algo, use o botão Voltar.</p>${dl([['Área',AREAS[S.a].n],['Pedido',P.n],...resp(P.f,S.r),...resp(FIM,S.f)])}<h3 style="margin-bottom:8px">Seus dados</h3>${dl(resp(ID,S.id))}<div class="f" id="fc"><label class="ch"><input type="checkbox" id="ciente"><span>Estou ciente de que o NEaD do IFSC Câmpus Lages usará estes dados só para atender e registrar este pedido. <em>*</em></span></label></div><p class="msg" id="falha" role="alert"></p>${nav(1,'Enviar pedido')}`}
+  h=`<h2 tabindex="-1">Confira antes de enviar</h2><p class="sub">Para corrigir algo, use o botão Voltar.</p>${dl([['Área',AREAS[S.a].n],['Pedido',P.n],...resp(P.f,S.r),...resp(FIM,S.f)])}<h3 style="margin-bottom:8px">Seus dados</h3>${dl(resp(ID,S.id))}<div class="f" id="fc"><label class="ch"><input type="checkbox" id="ciente"><span>Estou ciente de que o NEaD do IFSC – Câmpus Lages usará estes dados só para atender e registrar este pedido. <em>*</em></span></label></div><p class="msg" id="falha" role="alert"></p>${nav(1,'Enviar pedido')}`}
  F.innerHTML=h;if(S.p==3){const i=P.f.findIndex(c=>c[1]=='Carga horária a distância, em horas');if(i>=0)$('r'+i).insertAdjacentHTML('afterend','<div id="calc" class="calc" role="status" style="margin:10px 0 0" hidden></div>')}mostra();if(foco){F.querySelector('h2').focus({preventScroll:true});F.querySelector('h2').style.outline='none';$('passos').scrollIntoView({block:'start'})}
 }
 function valida(){let pr=null;F.querySelectorAll('.erro').forEach(e=>e.classList.remove('erro'));F.querySelectorAll('.f .msg').forEach(e=>e.remove());
